@@ -1,0 +1,85 @@
+{
+  "name": "lmstudio-bridge",
+  "displayName": "LM Studio Remote Monitor",
+  "description": "Uzaktaki Ubuntu/ROCm sistemleri için donanım ve LM Studio modeli izleme paneli.",
+  "version": "4.0.3",
+  "publisher": "ByTaymur",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Taymur/AiMonitorLmStudio"
+  },
+  "bugs": {
+    "url": "https://github.com/Taymur/AiMonitorLmStudio/issues"
+  },
+  "homepage": "https://github.com/Taymur/AiMonitorLmStudio#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "lmstudio",
+    "gpu",
+    "monitor",
+    "rocm",
+    "amd",
+    "ubuntu",
+    "remote"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lmstudio-sidebar",
+          "title": "LM Studio Bridge",
+          "icon": "media/lms-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "lmstudio-sidebar": [
+        {
+          "type": "webview",
+          "id": "lmstudio.monitorView",
+          "name": "GPU Monitor"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "lmstudio.showMonitor",
+        "title": "LMS: GPU Monitorunu Ac"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "lmstudio.showMonitor",
+        "key": "ctrl+shift+m"
+      }
+    ],
+    "configuration": {
+      "title": "LM Studio Bridge",
+      "properties": {
+        "lmstudio.remoteIp": {
+          "type": "string",
+          "default": "192.168.1.100",
+          "description": "LM Studio Remote Server IP"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.32.0"
+  }
+}
